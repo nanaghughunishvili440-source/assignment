@@ -5,65 +5,67 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #141e30, #243b55);
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #0f0f0f, #2c2c2c);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: white;
+    color: #e0e0e0;
 }
 
 .container {
     width: 100%;
     display: flex;
     justify-content: center;
-    padding: 30px;
+    padding: 20px;
 }
 
 .movie-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
-    padding: 30px;
-    width: 420px;
+    background: #1a1a1a;
+    border-radius: 25px;
+    padding: 25px;
+    width: 380px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
 }
 
 .movie-card h1 {
-    font-size: 32px;
-    margin-bottom: 20px;
+    font-size: 26px;
+    margin-bottom: 15px;
     color: #ffd369;
 }
 
 .movie-poster img {
-    width: 220px;
-    height: auto;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-}
-
-.movie-card h2 {
-    font-size: 28px;
+    width: 200px;
+    border-radius: 15px;
     margin-bottom: 15px;
 }
 
+.movie-card h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
 .description {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #e0e0e0;
-    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #bdbdbd;
+    margin-bottom: 15px;
 }
 
 .details {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .details p {
-    margin: 10px 0;
-    font-size: 17px;
+    margin: 6px 0;
+    font-size: 15px;
 }
 
 .details span {
@@ -73,14 +75,13 @@ body {
 
 .watch-btn {
     background: #ffd369;
-    color: #1b1b1b;
+    color: black;
     border: none;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 14px;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.3s;
 }
 
 .watch-btn:hover {

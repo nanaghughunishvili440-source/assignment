@@ -30,7 +30,7 @@ public class HomeController {
         logger.info("Index page opened");
 
         model.addAttribute("title", "Movie Page");
-        model.addAttribute("movieName", "Inception");
+        model.addAttribute("movieName", "Interstellar");
         model.addAttribute("description", "A thief who steals corporate secrets...");
         model.addAttribute("rating", "8.8");
         model.addAttribute("genre", "Sci-Fi, Action");
