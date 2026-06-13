@@ -63,6 +63,18 @@ body {
     margin-bottom: 20px;
 }
 
+.language-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.language-switcher a {
+    color: #ffd369;
+    font-size: 14px;
+}
+
 .details p {
     margin: 6px 0;
     font-size: 15px;
@@ -87,4 +99,16 @@ body {
 .watch-btn:hover {
     background: #ffb703;
     transform: scale(1.05);
+}
+
+.messages {
+    margin-top: 15px;
+}
+
+.error {
+    color: #ff7373;
+}
+
+.success {
+    color: #76d672;
 }

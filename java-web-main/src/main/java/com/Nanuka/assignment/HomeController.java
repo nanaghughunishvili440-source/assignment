@@ -2,7 +2,10 @@ package com.Nanuka.assignment.controller;
 
 import com.Nanuka.assignment.config.AppConfig;
 import com.Nanuka.assignment.dto.UserDTO;
+import com.Nanuka.assignment.service.MovieService;
+import com.Nanuka.assignment.service.NotificationService;
 import jakarta.validation.Valid;
+import java.util.StringJoiner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,9 +22,16 @@ public class HomeController {
             LoggerFactory.getLogger(HomeController.class);
 
     private final AppConfig appConfig;
+    private final MovieService movieService;
+    private final NotificationService notificationService;
 
-    public HomeController(AppConfig appConfig) {
+    public HomeController(
+            AppConfig appConfig,
+            MovieService movieService,
+            NotificationService notificationService) {
         this.appConfig = appConfig;
+        this.movieService = movieService;
+        this.notificationService = notificationService;
     }
 
     @GetMapping("/")
@@ -35,6 +45,7 @@ public class HomeController {
         model.addAttribute("rating", "8.8");
         model.addAttribute("genre", "Sci-Fi, Action");
         model.addAttribute("year", "2010");
+        model.addAttribute("user", new UserDTO());
 
         return "index";
     }
@@ -59,8 +70,10 @@ public class HomeController {
         }
 
         logger.info("User: " + user.getUsername());
+        notificationService.sendSubmissionNotification(user.getUsername());
 
         model.addAttribute("success", "Form submitted successfully!");
+        model.addAttribute("user", new UserDTO());
 
         return "index";
     }
@@ -84,7 +97,16 @@ public class HomeController {
     @GetMapping("/api/movies")
     @ResponseBody
     public String movies() {
-        return "Inception, Interstellar, Avatar";
+        StringJoiner joiner = new StringJoiner(", ");
+        movieService.findFeaturedMovies().forEach(joiner::add);
+        return joiner.toString();
+    }
+
+    @PostMapping("/api/movies/cache/evict")
+    @ResponseBody
+    public String evictMovieCache() {
+        movieService.refreshFeaturedMovies();
+        return "Movie cache evicted";
     }
 
     @GetMapping("/api/status")
@@ -92,5 +114,11 @@ public class HomeController {
     public String status() {
         logger.info("REST API called");
         return "API is working";
+    }
+
+    @GetMapping("/admin/dashboard")
+    @ResponseBody
+    public String adminDashboard() {
+        return "Admin dashboard";
     }
 }

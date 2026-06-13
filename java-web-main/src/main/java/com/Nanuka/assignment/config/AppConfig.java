@@ -10,8 +10,6 @@ public class AppConfig {
     private String name;
     private String version;
 
-    // getters & setters
-
     public String getName() {
         return name;
     }

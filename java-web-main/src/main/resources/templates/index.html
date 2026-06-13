@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{page.title}">Movie Page</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="movie-card">
+
+        <div class="language-switcher">
+            <a th:href="@{/(lang='en')}">English</a>
+            <a th:href="@{/(lang='ka')}">ქართული</a>
+        </div>
+
+        <h1 th:text="#{page.title}">Movie Page</h1>
+
+        <h2 th:text="${movieName}">Interstellar</h2>
+
+        <p class="description" th:text="#{movie.description}">A thief who steals corporate secrets...</p>
+
+        <div class="details">
+            <p><span th:text="#{movie.rating}">Rating:</span> <span th:text="${rating}">8.8</span></p>
+            <p><span th:text="#{movie.genre}">Genre:</span> <span th:text="${genre}">Sci-Fi, Action</span></p>
+            <p><span th:text="#{movie.year}">Year:</span> <span th:text="${year}">2010</span></p>
+        </div>
+
+        <hr>
+
+        <h3 th:text="#{form.heading}">Add User</h3>
+
+        <form th:action="@{/submit}" th:object="${user}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <input type="text" th:field="*{username}" th:placeholder="#{form.username}">
+            <br>
+
+            <input type="email" th:field="*{email}" th:placeholder="#{form.email}">
+            <br>
+
+            <input type="file" name="file">
+            <br>
+
+            <button class="watch-btn" type="submit" th:text="#{form.submit}">Submit</button>
+        </form>
+
+        <div class="messages">
+            <p class="error" th:if="${usernameError}" th:text="${usernameError}">Check username</p>
+            <p class="error" th:if="${emailError}" th:text="${emailError}">Check email</p>
+            <p class="success" th:if="${success}" th:text="${success}">Form submitted successfully!</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -12,8 +12,6 @@ public class UserDTO {
     @NotBlank(message = "Email is required")
     private String email;
 
-    // getters and setters
-
     public String getUsername() {
         return username;
     }
